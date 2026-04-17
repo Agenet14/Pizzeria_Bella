@@ -1,0 +1,16 @@
+CREDITS & ATTRIBUTIONS
+---------------------
+
+The following resources were used in the creation of the Bella Napoli Website Template:
+
+IMAGES:
+All images are sourced from Unsplash (https://unsplash.com) and are used for demonstration purposes. They are free to use under the Unsplash License.
+
+FONTS:
+- Playfair Display: https://fonts.google.com/specimen/Playfair+Display
+- Poppins: https://fonts.google.com/specimen/Poppins
+
+LIBRARIES:
+- AOS (Animate On Scroll): https://michalsnik.github.io/aos/
+
+Developed with care for restaurant owners worldwide.

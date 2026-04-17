@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Napoli Pizzeria | Authentic Italian Pizza</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- AOS Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Bella Napoli</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <div id="status-badge" class="status-badge">Loading...</div>
+                <button id="cart-icon" class="cart-btn-nav">
+                    <span>🛒</span>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button id="close-cart" class="close-cart">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Items added via JS -->
+            <p class="empty-msg">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <button id="checkout-btn" class="btn btn-block">Confirm Order</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content container" data-aos="zoom-in" data-aos-duration="1000">
+                <h1>Real Italian Pizza</h1>
+                <p>Fresh ingredients, sourdough crust, and the secret touch of Naples in every bite.</p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn">View Menu</a>
+                    <a href="#contact" class="btn btn-outline">Book a Table</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="menu-section container">
+            <h2 class="section-title" data-aos="fade-up">Our Menu</h2>
+            
+            <div class="menu-tabs" data-aos="fade-up">
+                <button class="tab-btn active" onclick="filterMenu('pizzas')">Pizzas</button>
+                <button class="tab-btn" onclick="filterMenu('burgers')">Burgers</button>
+                <button class="tab-btn" onclick="filterMenu('meats')">Meats & Fish</button>
+                <button class="tab-btn" onclick="filterMenu('drinks')">Drinks</button>
+            </div>
+
+            <!-- Pizzas Category -->
+            <div id="pizzas" class="menu-category">
+                <h3 class="category-header">Artisan Pizzas</h3>
+                <div class="menu-grid">
+                    <div class="menu-item" data-aos="fade-up">
+                        <div class="item-img margarita-img"></div>
+                        <div class="item-info">
+                            <h3>Classic Margherita</h3>
+                            <p>San Marzano tomato, buffalo mozzarella, fresh basil, and extra virgin olive oil.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="12.50">$12.50</span>
+                                <button class="add-to-cart" onclick="addToCart('Classic Margherita', 12.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="item-img pepperoni-img"></div>
+                        <div class="item-info">
+                            <h3>Diavola Pepperoni</h3>
+                            <p>Tomato sauce, mozzarella, spicy artisan pepperoni, and oregano.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="14.00">$14.00</span>
+                                <button class="add-to-cart" onclick="addToCart('Diavola Pepperoni', 14.00)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="item-img quattro-img"></div>
+                        <div class="item-info">
+                            <h3>Quattro Formaggi</h3>
+                            <p>Gorgonzola, fontina, parmesan, and mozzarella melted to perfection.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="15.50">$15.50</span>
+                                <button class="add-to-cart" onclick="addToCart('Quattro Formaggi', 15.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="item-img vegetariana-img"></div>
+                        <div class="item-info">
+                            <h3>Wild Garden</h3>
+                            <p>Roasted seasonal vegetables, mushrooms, peppers, and black olives.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="13.50">$13.50</span>
+                                <button class="add-to-cart" onclick="addToCart('Wild Garden', 13.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up">
+                        <div class="item-img carbonara-img"></div>
+                        <div class="item-info">
+                            <h3>Authentic Carbonara</h3>
+                            <p>Pecorino cream, crispy guanciale, egg, and freshly ground black pepper.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="16.00">$16.00</span>
+                                <button class="add-to-cart" onclick="addToCart('Authentic Carbonara', 16.00)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="item-img stagioni-img"></div>
+                        <div class="item-info">
+                            <h3>Quattro Stagioni</h3>
+                            <p>Cooked ham, artichokes, mushrooms, and olives on a tomato base.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="15.00">$15.00</span>
+                                <button class="add-to-cart" onclick="addToCart('Quattro Stagioni', 15.00)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="item-img marinara-img"></div>
+                        <div class="item-info">
+                            <h3>Nonna's Marinara</h3>
+                            <p>Perfect simplicity: tomato, garlic, oregano, and extra virgin olive oil.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="11.00">$11.00</span>
+                                <button class="add-to-cart" onclick="addToCart('Nonna\'s Marinara', 11.00)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="item-img calzone-img"></div>
+                        <div class="item-info">
+                            <h3>Neapolitan Calzone</h3>
+                            <p>Stuffed with creamy ricotta, Neapolitan salami, mozzarella, and pepper.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="15.50">$15.50</span>
+                                <button class="add-to-cart" onclick="addToCart('Neapolitan Calzone', 15.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Burgers Category -->
+            <div id="burgers" class="menu-category" style="display: none;">
+                <h3 class="category-header">Gourmet Burgers</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-img burger-classic-img"></div>
+                        <div class="item-info">
+                            <h3>Classic Bella</h3>
+                            <p>Premium beef (200g), provolone cheese, arugula, sun-dried tomatoes, and pesto mayo.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="14.50">$14.50</span>
+                                <button class="add-to-cart" onclick="addToCart('Classic Bella', 14.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-img burger-toscano-img"></div>
+                        <div class="item-info">
+                            <h3>Tuscan Chicken</h3>
+                            <p>Crispy chicken thigh, melted mozzarella, lamb's lettuce, and honey mustard sauce.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="13.50">$13.50</span>
+                                <button class="add-to-cart" onclick="addToCart('Tuscan Chicken', 13.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-img burger-vesubio-img"></div>
+                        <div class="item-info">
+                            <h3>Vesuvius BBQ</h3>
+                            <p>Beef, smoked bacon, caramelized onion, cheddar, and our secret BBQ sauce.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="15.00">$15.00</span>
+                                <button class="add-to-cart" onclick="addToCart('Vesuvius BBQ', 15.00)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-img burger-capri-img"></div>
+                        <div class="item-info">
+                            <h3>Capri Veggie</h3>
+                            <p>Handmade chickpea and spinach patty, avocado, roasted peppers, and greens.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="13.00">$13.00</span>
+                                <button class="add-to-cart" onclick="addToCart('Capri Veggie', 13.00)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meats & Fish Category -->
+            <div id="meats" class="menu-category" style="display: none;">
+                <h3 class="category-header">Meats & Fish</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-img salmon-img"></div>
+                        <div class="item-info">
+                            <h3>Wood-Fired Salmon</h3>
+                            <p>Fresh salmon with a provencal herb crust, served with green asparagus.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="18.50">$18.50</span>
+                                <button class="add-to-cart" onclick="addToCart('Wood-Fired Salmon', 18.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-img tagliata-img"></div>
+                        <div class="item-info">
+                            <h3>Beef Tagliata</h3>
+                            <p>Sliced beef sirloin with arugula, parmesan shavings, and balsamic reduction.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="21.00">$21.00</span>
+                                <button class="add-to-cart" onclick="addToCart('Beef Tagliata', 21.00)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-img pollo-img"></div>
+                        <div class="item-info">
+                            <h3>Chicken alla Cacciatora</h3>
+                            <p>Traditional chicken stew with tomato, black olives, capers, and fresh rosemary.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="16.50">$16.50</span>
+                                <button class="add-to-cart" onclick="addToCart('Chicken Cacciatora', 16.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-img bacalao-img"></div>
+                        <div class="item-info">
+                            <h3>Florentine Cod</h3>
+                            <p>Cod loin on a bed of creamed spinach and baked with fontina cheese.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="19.00">$19.00</span>
+                                <button class="add-to-cart" onclick="addToCart('Florentine Cod', 19.00)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drinks Category -->
+            <div id="drinks" class="menu-category" style="display: none;">
+                <h3 class="category-header">Drinks & Wines</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-img vino-img"></div>
+                        <div class="item-info">
+                            <h3>Chianti DOCG Wine</h3>
+                            <p>Classic Tuscan red, ideal for pairing with our meats and red pizzas.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="24.00">$24.00</span>
+                                <button class="add-to-cart" onclick="addToCart('Chianti Wine', 24.00)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-img agua-img"></div>
+                        <div class="item-info">
+                            <h3>S.Pellegrino</h3>
+                            <p>Sparkling natural mineral water from the Italian Alps. Pure freshness.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="3.50">$3.50</span>
+                                <button class="add-to-cart" onclick="addToCart('S.Pellegrino', 3.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-img soda-img"></div>
+                        <div class="item-info">
+                            <h3>Assorted Sodas</h3>
+                            <p>Fanta Orange, Lemon, Coca-Cola Original or Zero. Served ice cold.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="2.50">$2.50</span>
+                                <button class="add-to-cart" onclick="addToCart('Soda', 2.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-img birra-img"></div>
+                        <div class="item-info">
+                            <h3>Birra Moretti</h3>
+                            <p>The quintessential Italian beer. Pale, light, and with great character.</p>
+                            <div class="item-footer">
+                                <span class="price" data-price="4.50">$4.50</span>
+                                <button class="add-to-cart" onclick="addToCart('Birra Moretti', 4.50)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="offers" class="promo-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Irresistible Offers</h2>
+                <div class="promo-grid">
+                    <div class="promo-card" data-aos="flip-right">
+                        <div class="promo-content">
+                            <span class="promo-tag">Crazy Tuesdays</span>
+                            <h3>2x1 on Pizzas</h3>
+                            <p>Every Tuesday, enjoy double the flavor for the price of one on any pizza from our menu.</p>
+                            <span class="promo-valid">Valid for dine-in and takeaway</span>
+                        </div>
+                    </div>
+                    <div class="promo-card" data-aos="flip-left" data-aos-delay="200">
+                        <div class="promo-content">
+                            <span class="promo-tag">Executive Menu</span>
+                            <h3>Lunch Menu</h3>
+                            <p>Pizza or Burger + Drink + Coffee or Dessert for only $15.90.</p>
+                            <span class="promo-valid">Monday to Friday, 12:00 PM - 4:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container about-grid">
+                <div class="about-text" data-aos="fade-right">
+                    <h2>Our Tradition</h2>
+                    <p>Since 1985, we have followed Grandpa Giovanni's original recipe. Every pizza is baked in a wood-fired oven at 450°C to achieve that light, crispy crust that defines us.</p>
+                    <p>We use only products with Protected Designation of Origin (PDO) to ensure the taste of Italy arrives intact at your table.</p>
+                </div>
+                <div class="about-img" data-aos="fade-left"></div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section container">
+            <h2 class="section-title" data-aos="fade-up">Find Us</h2>
+            <div class="contact-container">
+                <form id="contact-form" class="contact-form" data-aos="flip-left">
+                    <input type="text" id="form-name" placeholder="Your Name" required>
+                    <input type="email" id="form-email" placeholder="Your Email" required>
+                    <textarea id="form-message" placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+                <div class="contact-info" data-aos="fade-left">
+                    <h3>Visit Us</h3>
+                    <p>123 Flour Street</p>
+                    <p>Madrid, Spain</p>
+                    <p>Phone: +34 912 345 678</p>
+                    <p id="opening-hours-text">Hours: Mon-Sun 12:00 - 23:30</p>
+                    <div class="socials">
+                        <span>Instagram</span>
+                        <span>Facebook</span>
+                        <span>Twitter</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast">Product added to cart!</div>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 Bella Napoli Pizzeria. Made with ❤️ by pizza lovers.</p>
+        </div>
+    </footer>
+
+    <!-- AOS Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
